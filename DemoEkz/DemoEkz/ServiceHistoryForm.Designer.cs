@@ -20,6 +20,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ServiceHistoryForm));
             dgvHistory = new DataGridView();
             btnClose = new Button();
+            btnCalcCost = new Button();
             pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)dgvHistory).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -49,16 +50,34 @@
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
             // 
+            // btnCalcCost
+            // 
+            btnCalcCost.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnCalcCost.Location = new Point(580, 625);
+            btnCalcCost.Margin = new Padding(4, 5, 4, 5);
+            btnCalcCost.Name = "btnCalcCost";
+            btnCalcCost.Size = new Size(110, 35);
+            btnCalcCost.TabIndex = 2;
+            btnCalcCost.Text = "Рассчитать";
+            btnCalcCost.UseVisualStyleBackColor = true;
+            btnCalcCost.BackColor = System.Drawing.ColorTranslator.FromHtml("#00CED1");
+            btnCalcCost.Font = new System.Drawing.Font("Franklin Gothic Medium", 10F);
+            btnCalcCost.Click += new System.EventHandler(this.btnCalcCost_Click);
+            // 
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.Лого1;
             pictureBox1.Location = new Point(681, 18);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(102, 94);
-            pictureBox1.TabIndex = 2;
+            pictureBox1.TabIndex = 3;
             pictureBox1.TabStop = false;
             // 
             // ServiceHistoryForm
+            System.Drawing.Font franklinFont = new System.Drawing.Font("Franklin Gothic Medium", 10F);
+            this.Font = franklinFont;
+            this.dgvHistory.Font = franklinFont;
+            this.btnClose.Font = franklinFont;
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -66,8 +85,15 @@
             ClientSize = new Size(814, 678);
             Controls.Add(pictureBox1);
             Controls.Add(btnClose);
+            Controls.Add(btnCalcCost);
             Controls.Add(dgvHistory);
-            Icon = (Icon)resources.GetObject("$this.Icon");
+            if (global::DemoEkz.Properties.Resources.Иконка != null)
+            {
+                using (var ms = new System.IO.MemoryStream(global::DemoEkz.Properties.Resources.Иконка))
+                {
+                    this.Icon = new System.Drawing.Icon(ms);
+                }
+            }
             Margin = new Padding(4, 5, 4, 5);
             Name = "ServiceHistoryForm";
             StartPosition = FormStartPosition.CenterParent;
@@ -83,6 +109,7 @@
 
         private System.Windows.Forms.DataGridView dgvHistory;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnCalcCost;
         private PictureBox pictureBox1;
     }
 }

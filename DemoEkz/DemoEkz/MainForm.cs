@@ -9,6 +9,7 @@ namespace DemoEkz
 {
     public partial class MainForm : Form
     {
+        private ServiceCostCalculator _costCalculator;
         // Строка подключения к БД берется из App.config
         private readonly string _connectionString = "Server=localhost\\SQLEXPRESS;Database=CleaningServicesDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
@@ -20,6 +21,7 @@ namespace DemoEkz
             dgvPartners.ReadOnly = true;
             dgvPartners.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPartners.AllowUserToAddRows = false;
+            _costCalculator = new ServiceCostCalculator(_connectionString);
         }
 
         private void MainForm_Load(object sender, EventArgs e)
@@ -83,6 +85,26 @@ namespace DemoEkz
 
             var form = new ServiceHistoryForm(partnerId, partnerName, _connectionString);
             form.ShowDialog();
+        }
+
+        private void btnCalcCost_Click(object sender, EventArgs e)
+        {
+            if (dgvPartners.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Выберите услугу для расчета.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            // Предполагаем, что PartnerID = ServiceID (или замените на нужный столбец)
+            var serviceId = Convert.ToInt32(dgvPartners.SelectedRows[0].Cells["PartnerID"].Value);
+            var cost = _costCalculator.CalculateServiceCost(serviceId);
+            if (cost < 0)
+            {
+                MessageBox.Show("Не удалось рассчитать себестоимость: услуга или данные не найдены.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                MessageBox.Show($"Себестоимость услуги: {cost:F2} руб.", "Себестоимость", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }

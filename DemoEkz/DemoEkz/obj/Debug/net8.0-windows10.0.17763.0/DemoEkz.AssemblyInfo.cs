@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DemoEkz")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5d9d5e6d0282bebc72ee2b43f041fe988f9b38fc")]
 [assembly: System.Reflection.AssemblyProductAttribute("DemoEkz")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DemoEkz")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

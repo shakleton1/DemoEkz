@@ -199,7 +199,14 @@
             this.MinimizeBox = false;
             this.Name = "AddEditPartnerForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "AddEditPartnerForm";
+            this.Text = "Добавление/Редактирование партнера";
+            if (global::DemoEkz.Properties.Resources.Иконка != null)
+            {
+                using (var ms = new System.IO.MemoryStream(global::DemoEkz.Properties.Resources.Иконка))
+                {
+                    this.Icon = new System.Drawing.Icon(ms);
+                }
+            }
             this.Load += new System.EventHandler(this.AddEditPartnerForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numRating)).EndInit();
             this.ResumeLayout(false);

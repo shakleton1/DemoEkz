@@ -67,3 +67,4 @@ C:\Users\freezenex\Downloads\ДЭ\DemoEkz\DemoEkz\obj\Debug\net8.0-windows10.0.1
 C:\Users\freezenex\Downloads\ДЭ\DemoEkz\DemoEkz\obj\Debug\net8.0-windows10.0.17763.0\DemoEkz.genruntimeconfig.cache
 C:\Users\freezenex\Downloads\ДЭ\DemoEkz\DemoEkz\obj\Debug\net8.0-windows10.0.17763.0\ref\DemoEkz.dll
 C:\Users\freezenex\Downloads\ДЭ\DemoEkz\DemoEkz\obj\Debug\net8.0-windows10.0.17763.0\DemoEkz.Properties.Resources.resources
+C:\Users\freezenex\Downloads\ДЭ\DemoEkz\DemoEkz\obj\Debug\net8.0-windows10.0.17763.0\DemoEkz.sourcelink.json

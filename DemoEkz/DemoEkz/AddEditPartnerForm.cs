@@ -17,6 +17,24 @@ namespace DemoEkz
             InitializeComponent();
             _partnerId = partnerId;
             _connectionString = connectionString;
+            var franklinFont = new System.Drawing.Font("Franklin Gothic Medium", 10F);
+            this.Font = franklinFont;
+            label1.Font = franklinFont;
+            label2.Font = franklinFont;
+            label3.Font = franklinFont;
+            label4.Font = franklinFont;
+            label5.Font = franklinFont;
+            label6.Font = franklinFont;
+            label7.Font = franklinFont;
+            txtName.Font = franklinFont;
+            cmbPartnerType.Font = franklinFont;
+            txtDirector.Font = franklinFont;
+            txtPhone.Font = franklinFont;
+            txtEmail.Font = franklinFont;
+            txtAddress.Font = franklinFont;
+            numRating.Font = franklinFont;
+            btnSave.Font = franklinFont;
+            btnCancel.Font = franklinFont;
         }
 
         private void AddEditPartnerForm_Load(object sender, EventArgs e)
